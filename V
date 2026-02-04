@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Valentinsdag 💘</title>
+
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe3ec;
+      --text:#1f2937;
+      --yes:#22c55e;
+      --no:#ef4444;
+      --card: rgba(255,255,255,0.78);
+      --shadow: 0 16px 50px rgba(0,0,0,0.14);
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 600px at 15% 10%, var(--bg2), transparent),
+        radial-gradient(900px 500px at 85% 85%, var(--bg2), transparent),
+        linear-gradient(180deg, var(--bg1), #ffffff);
+      overflow:hidden;
+
+      /* iPhone safe areas */
+      padding:
+        calc(16px + env(safe-area-inset-top))
+        calc(16px + env(safe-area-inset-right))
+        calc(16px + env(safe-area-inset-bottom))
+        calc(16px + env(safe-area-inset-left));
+      display:grid;
+      place-items:center;
+    }
+
+    .hearts{
+      position:fixed;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.25;
+      background:
+        radial-gradient(circle at 10% 20%, #ff4d8d 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 30%, #ff4d8d 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 80%, #ff4d8d 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 70%, #ff4d8d 0 2px, transparent 3px);
+      filter: blur(.2px);
+      transform: scale(1.2);
+    }
+
+    .card{
+      width:min(560px, 100%);
+      padding: clamp(18px, 4.5vw, 28px);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,0.65);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      text-align:center;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 6vw, 40px);
+      letter-spacing:-.02em;
+    }
+
+    p{
+      margin:0 0 18px;
+      font-size: clamp(16px, 4.2vw, 20px);
+      line-height:1.35;
+    }
+
+    .buttons{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      justify-items: stretch;
+      margin-top: 10px;
+    }
+
+    /* On wider screens, put buttons side-by-side */
+    @media (min-width: 520px){
+      .buttons{
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    button{
+      border:0;
+      width:100%;
+      padding: 16px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor:pointer;
+      user-select:none;
+      touch-action: manipulation;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      min-height: 56px; /* good mobile tap target */
+    }
+    button:active{ transform: scale(.98); }
+    button:hover{ filter: brightness(1.03); }
+
+    #yesBtn{ background: var(--yes); color:#fff; }
+    #noBtn{ background: var(--no);  color:#fff; }
+
+    .tiny{
+      margin-top: 12px;
+      font-size: 13px;
+      opacity:.78;
+      min-height: 18px; /* prevents layout jumping on small screens */
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,0.38);
+      padding:
+        calc(18px + env(safe-area-inset-top))
+        calc(18px + env(safe-area-inset-right))
+        calc(18px + env(safe-area-inset-bottom))
+        calc(18px + env(safe-area-inset-left));
+    }
+    .modal.open{ display:grid; }
+
+    .modalBox{
+      width:min(520px, 100%);
+      background:#fff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      text-align:center;
+    }
+    .modalBox h2{ margin:0 0 8px; font-size: 24px; }
+    .modalBox p{ margin:0 0 14px; }
+
+    .closeBtn{
+      background:#111827;
+      color:#fff;
+      padding: 14px 16px;
+      min-height: 52px;
+    }
+
+    .sparkle{
+      position:fixed;
+      width: 10px;
+      height: 10px;
+      border-radius:2px;
+      pointer-events:none;
+      opacity:0;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts"></div>
+
+  <main class="card" aria-live="polite">
+    <h1>Hej Rida 💘</h1>
+    <p>Vil du være min valentinsdate?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Ja 😍</button>
+      <button id="noBtn">Nej 🙈</button>
+    </div>
+
+    <div class="tiny" id="hint"></div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalBox">
+      <h2 id="modalTitle">Yay!! 💖</h2>
+      <p id="modalText">Jeg glæder mig! 🥰</p>
+      <button class="closeBtn" id="closeBtn">Okay 😄</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const hint   = document.getElementById("hint");
+
+    const modal    = document.getElementById("modal");
+    const closeBtn = document.getElementById("closeBtn");
+
+    let noClicks = 0;
+
+    function randomItem(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function sparkleBurst(x, y){
+      const pieces = 22;
+      for(let i=0;i<pieces;i++){
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = x + "px";
+        s.style.top  = y + "px";
+        s.style.opacity = "1";
+        s.style.background = randomItem(["#ff4d8d","#fb7185","#f59e0b","#22c55e","#60a5fa"]);
+        document.body.appendChild(s);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist  = 60 + Math.random() * 120;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        s.animate(
+          [
+            { transform:"translate(-50%,-50%) translate(0,0) rotate(0deg)", opacity:1 },
+            { transform:`translate(-50%,-50%) translate(${dx}px, ${dy}px) rotate(180deg)`, opacity:0 }
+          ],
+          { duration: 700 + Math.random()*450, easing:"cubic-bezier(.2,.8,.2,1)" }
+        ).onfinish = () => s.remove();
+      }
+    }
+
+    function openModal(){
+      modal.classList.add("open");
+      sparkleBurst(window.innerWidth/2, window.innerHeight/2);
+    }
+    function closeModal(){
+      modal.classList.remove("open");
+    }
+
+    // Use pointer events when available (best on mobile + desktop)
+    const tap = ("PointerEvent" in window) ? "pointerup" : "click";
+
+    yesBtn.addEventListener(tap, (e) => {
+      const x = e.clientX ?? (e.changedTouches?.[0]?.clientX ?? window.innerWidth/2);
+      const y = e.clientY ?? (e.changedTouches?.[0]?.clientY ?? window.innerHeight/2);
+      sparkleBurst(x, y);
+      openModal();
+    });
+
+    noBtn.addEventListener(tap, (e) => {
+      noClicks++;
+
+      const x = e.clientX ?? (e.changedTouches?.[0]?.clientX ?? window.innerWidth/2);
+      const y = e.clientY ?? (e.changedTouches?.[0]?.clientY ?? window.innerHeight/2);
+      sparkleBurst(x, y);
+
+      // Your request: remove the No button when pressed
+      noBtn.style.display = "none";
+
+      // Make yes more tempting
+      const scale = 1 + Math.min(0.07 * noClicks, 0.45);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      const lines = [
+        "Okay… så er der kun én mulighed tilbage 😇",
+        "Jeg tager det som et “ja” 😉",
+        "Du kan godt… jeg tror på dig 😌",
+        "Tryk på JA, Rida 😍"
+      ];
+      hint.textContent = randomItem(lines);
+    });
+
+    closeBtn.addEventListener(tap, closeModal);
+    modal.addEventListener(tap, (e) => { if(e.target === modal) closeModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
+  </script>
+</body>
+</html>
